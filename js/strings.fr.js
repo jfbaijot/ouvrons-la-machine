@@ -5,19 +5,20 @@ window.STR = window.STR || {};
 window.STR.fr = {
   lang: "fr", dec: ",",
   brand: ["Ouvrons", "la machine !"],
-  nav: ["Accueil", "Apprendre", "Tout est calculé", "Le contexte", "Deviner la suite", "Aller plus loin"],
-  routes: ["accueil", "apprendre", "calcule", "contexte", "suite", "plus"],
-  titles: ["Ouvrons la machine !", "Apprendre de ses erreurs", "Tout est calculé", "Le contexte change tout", "Deviner la suite", "Aller plus loin"],
+  nav: ["Accueil", "Tout est calculé", "Le contexte", "Apprendre", "Deviner la suite", "Aller plus loin"],
+  routes: ["accueil", "calcule", "contexte", "apprendre", "suite", "plus"],
+  titles: ["Ouvrons la machine !", "Tout est calculé", "Le contexte change tout", "Apprendre de ses erreurs", "Deviner la suite", "Aller plus loin"],
   common: {
     kicker: "Expérience", manip: "Je manipule", obs: "J’observe", disc: "Je découvre", ask: "Je m’interroge",
     real: "Calcul réel", illu: "Illustration", prev: "Précédent", next: "Suivant",
     chW: "Des mots", chN: "Des nombres", chC: "Des calculs",
     author: "Un projet pédagogique de Jean-François Baijot",
+    pdf: "Télécharger la présentation (PDF · 1 page A4)",
     foot: "Aucune donnée n’est collectée : tout se passe dans votre navigateur."
   },
 
   home: {
-    sub: "Comprendre comment fonctionne l’intelligence artificielle",
+    sub: "Comprendre l’intelligence artificielle pour mieux l’utiliser.",
     hFilm: "Une machine peut-elle faire des découvertes mathématiques ?",
     pFilm: "Trois minutes pour une question, et une invitation.",
     cuts: ["Le film · 2:27", "Version longue, avec une question ouverte · 3:17"],
@@ -25,9 +26,9 @@ window.STR.fr = {
     hXp: "À vous d’expérimenter",
     pXp: "Quatre expériences d’une ou deux minutes. Suivez l’ordre proposé, ou commencez par celle qui vous intrigue.",
     xp: [
-      ["Expérience 1", "Apprendre de ses erreurs", "Faites apprendre une machine qui n’a qu’un seul réglage."],
-      ["Expérience 2", "Tout est calculé", "Regardez votre prénom devenir des nombres, puis des 0 et des 1."],
-      ["Expérience 3", "Le contexte change tout", "Changez un mot, et voyez un autre mot changer de sens."],
+      ["Expérience 1", "Tout est calculé", "Regardez votre prénom devenir des nombres, puis des 0 et des 1."],
+      ["Expérience 2", "Le contexte change tout", "Changez un mot, et voyez un autre mot changer de sens."],
+      ["Expérience 3", "Apprendre de ses erreurs", "Remontez dans le temps : faites apprendre une machine, d’abord avec un seul réglage, puis avec des mots."],
       ["Expérience 4", "Deviner la suite", "Laissez la machine choisir le mot suivant."]
     ],
     hSig: "Ce que fait la machine", pSig: "Tout le parcours tient dans ce trajet.",
@@ -36,6 +37,10 @@ window.STR.fr = {
   },
 
   learn: {
+    back: "Pour comprendre d’où viennent ces réglages, remontons dans le temps, avant même que la machine ne soit mise à notre disposition.",
+    tl: [["Avant", "L’entraînement", "Les réglages se forment."], ["Ensuite", "L’utilisation", "Les réglages ne bougent plus : la machine s’en sert."]],
+    tlHere: "Cette page", tlAlt: "D’abord l’entraînement, ensuite l’utilisation. Cette page se passe pendant l’entraînement.",
+    partA: "A. Un seul réglage",
     hook1: "Personne ne donne à la machine le bon réglage.", hook2: "On lui montre un exemple. Elle se trompe. Elle se corrige.",
     modes: ["Apprendre", "Tester"],
     hLearn: "Une machine qui doit apprendre un taux de change",
@@ -62,7 +67,65 @@ window.STR.fr = {
     hDisc: "Apprendre, puis utiliser",
     pDisc: "Ce sont deux moments différents. Pendant l’apprentissage, le réglage bouge. Ensuite, il ne bouge plus : la machine s’en sert.",
     pDisc2: "Un seul exemple suffit ici parce que le problème est très simple : un taux, toujours le même. Les vraies machines apprennent sur un très grand nombre d’exemples.",
-    q: "Et avec des milliards de réglages au lieu d’un seul ?", pq: "C’est exactement ce qu’est un grand modèle de langage. Le cours vous y conduit pas à pas."
+    q: "Que peut faire la machine, maintenant, avec ce qu’elle a appris ?",
+    pq: "L’entraînement est terminé : ses réglages ne bougent plus. L’expérience suivante la montre au travail."
+  },
+
+  /* Learning language: a miniature model that really learns. Every number shown is computed in the page from 'corpora'. */
+  lm: {
+    hBridge: "Un réglage suffit pour des euros. Et pour des mots ?",
+    pBridge: "Un modèle de langage apprend de la même façon : il prédit, il compare, il se corrige. Mais il ne reçoit ni reçus ni corrigés. Il reçoit des textes.",
+    bOpen: "Et comment une machine apprend-elle le langage ?",
+    partB: "B. Plusieurs réglages",
+    hEx: "Un texte contient déjà ses réponses",
+    pEx: "Voici une phrase tirée d’un texte. Cachons la suite, et demandons à la machine de la deviner.",
+    source: "Le ciel est bleu.", exLabel: "Texte d’origine",
+    ex: [["Le", "ciel"], ["Le ciel", "est"], ["Le ciel est", "bleu"], ["Le ciel est bleu", "."]],
+    cCtx: "Ce que la machine peut lire", cNext: "Ce qui suit vraiment", bShow: "Voir la suite",
+    exDone: "Une seule phrase, quatre exercices. Personne n’a dû les préparer ni les corriger : le texte contient déjà la suite attendue.",
+    nEx: "Pour simplifier, chaque mot et chaque signe compte ici pour un élément. L’expérience suivante précise ce point.",
+    hTrain: "Entraînons un tout petit modèle de langage",
+    pTrain: "Il ne connaît qu’un début de phrase et trois suites possibles. Chaque suite a son réglage. Au départ, les trois réglages sont à zéro : aucune suite n’est préférée.",
+    hCorpus: "Ses textes d’entraînement",
+    corpora: [
+      { name: "Recueil A", counts: [4, 1, 1] },
+      { name: "Recueil B", counts: [1, 3, 2] }
+    ],
+    stem: "Le ciel est", words: ["bleu", "gris", "nuageux"],
+    times: n => `${n} fois`,
+    lSetting: "réglage", epochs: "Passages complets sur les textes", loss: "Erreur moyenne",
+    b1: "Un passage d’entraînement", b10: "Dix passages", bReset: "Recommencer",
+    start: "Au départ : 33,3 % pour chaque suite. Le modèle n’a encore rien lu.",
+    explain: (w, k, n, p, up) => `Dans ces textes, « ${w} » suit ${k} fois sur ${n}. Le modèle lui donnait ${p} % : ${up ? "trop peu. Son réglage monte" : "trop. Son réglage descend"}.`,
+    done: (parts) => `L’erreur ne descend presque plus. Elle ne tombera pas à zéro : les textes eux-mêmes ne disent pas tous la même chose. Le modèle a retrouvé leurs proportions : ${parts}.`,
+    part: (w, k, n) => `« ${w} » ${k} fois sur ${n}`,
+    nEpoch: "Un passage complet sur tous les textes d’entraînement s’appelle une époque (en anglais : epoch). Ici, chaque passage donne lieu à une seule correction des réglages. L’erreur moyenne mesure à quel point le modèle donnait peu de chances aux suites réellement observées ; les spécialistes l’appellent la perte (loss).",
+    nReal: "Rien n’est fixé à l’avance : probabilités, erreur et réglages sont calculés dans cette page, à chaque passage, par la méthode d’apprentissage des vrais modèles (la descente de gradient).",
+    nLimits: "Ce modèle miniature ne connaît qu’un seul début de phrase, et chaque suite y a son propre réglage. Un vrai modèle de langage ne fonctionne pas ainsi : il n’a pas un réglage par mot. Ses réglages, bien plus nombreux, servent tous ensemble à calculer la suite de n’importe quel texte.",
+    swapped: name => `${name} : les textes ont changé, les réglages sont revenus à zéro. Entraînez le modèle.`,
+    swapHint: "Et si ses textes avaient été différents ? Choisissez l’autre recueil, au-dessus des textes, puis entraînez de nouveau le modèle.",
+    hDisc: "Elle n’a pas appris la couleur du ciel",
+    pDisc: "Elle a appris ce que disent ses textes. Avec d’autres textes, les mêmes calculs donnent d’autres réglages, et d’autres réponses.",
+    pDisc2: "Prédire, comparer, ajuster, recommencer : c’est le principe de la machine à euros. Seul ce qui est prédit a changé : non plus un montant, mais la suite d’un texte.",
+    partC: "C. Des milliards de réglages",
+    hScale: "Changeons d’échelle",
+    scale: [[3, "3 réglages : notre modèle miniature."], [24, "24 réglages."], [96, "96 réglages."], [384, "384 réglages. L’écran est déjà plein."]],
+    scaleEnd: "Un grand modèle de langage en compte des milliards. Aucun écran ne pourrait les montrer. Le principe reste le même : à chaque correction, tous les réglages sont légèrement ajustés.",
+    hReal: "Et dans un véritable modèle de langage ?",
+    pReal: "Un exemple documenté : Pythia-12B, un modèle de recherche d’EleutherAI, publié en 2023.",
+    /* the two figures below are the published ones, in billions of text elements (tokens); the share read is computed from them in the page */
+    realCorpus: { avail: 334, read: 300 },
+    real: (pct) => [["Réglages", "≈ 12 milliards"], ["Textes disponibles", "334 milliards d’éléments"], ["Corrections successives", "143 000"], ["Textes parcourus", `≈ ${pct} %`]],
+    barAlt: (pct) => `Barre : le recueil complet, 334 milliards d’éléments de texte. Environ ${pct} % ont été lus pendant l’entraînement.`,
+    barAll: "Le recueil complet : 334 milliards d’éléments de texte (tokens)",
+    barRead: "300 milliards lus", barPct: (pct) => `environ ${pct} % du recueil`, barLeft: "non parcourus",
+    pReal2: (pct, ep) => `À chaque correction, ce modèle lit environ deux millions d’éléments de texte, puis ajuste tous ses réglages. Après 143 000 corrections, il en avait lu 300 milliards : environ ${pct} % de son recueil, soit ${ep} époque.`,
+    realBig: "143 000 corrections, sans même avoir parcouru une fois tous ses textes !",
+    pReal3: "Notre modèle miniature relit ses six phrases avant chaque correction : pour lui, une correction et un passage complet, c’est la même chose. Pas pour un grand modèle : de nombreuses corrections ne veulent pas dire de nombreux passages complets. Il n’existe d’ailleurs pas de nombre de passages valable pour tous les modèles.",
+    realSrc: [["Biderman et al., Pythia (ICML 2023), section 2.4", "https://proceedings.mlr.press/v202/biderman23a/biderman23a.pdf"], ["EleutherAI, fiche du modèle Pythia-12B", "https://huggingface.co/EleutherAI/pythia-12b"]],
+    realSrcLabel: "Sources :",
+    bScale: "Davantage de réglages", bScaleReset: "Revenir à 3",
+    nScale: "Schéma : ces réglages ne calculent rien, ils montrent seulement le changement d’échelle."
   },
 
   calc: {
@@ -89,23 +152,25 @@ window.STR.fr = {
     mapWords: [["chat", 70, 45], ["félin", 150, 83], ["chien", 78, 131], ["char", 218, 104], ["voiture", 290, 118], ["camion", 236, 191]],
     nMap: "Positions choisies à la main pour montrer l’idée ; elles ne viennent pas d’un vrai modèle.",
     pChain: "Tout ce que fait un assistant comme ChatGPT tient dans ce trajet.",
-    q: "Comment des nombres peuvent-ils porter du sens ?", pq: "C’est l’une des choses que le cours vous fera découvrir."
+    q: "Comment des nombres peuvent-ils porter du sens ?", pq: "L’expérience suivante en donne un premier aperçu : le sens d’un mot dépend aussi de ce qui l’entoure."
   },
 
   ctx: {
     hook1: "Un même mot.", hook2: "Deux contextes, deux sens.",
     hChange: "Changez un seul mot de la phrase", tokens: ["J’ai", null, "un", "avocat"], later: "ne peut pas être utilisé",
-    nTap: "Touchez un mot de la phrase pour voir ce qu’il peut utiliser.",
+    pairsAlt: (v, t) => `Huit paires de barres : à gauche les nombres du mot seul, à droite ses nombres après avoir utilisé « ${v} ». Sens : ${t}.`,
+    hExplore: "Et les autres mots de la phrase ?",
+    pExplore: "C’est une autre question. Touchez un mot : les liens montrent ce que ce mot-là peut utiliser.",
     nIllu: "L’épaisseur des liens montre l’idée ; ce ne sont pas des mesures prises sur un vrai modèle.",
     nSelf: "Dans un vrai modèle, chaque élément utilise aussi sa propre représentation. Ce lien n’est pas dessiné ici, pour simplifier.",
     hVec: "Les nombres du mot « avocat »",
-    pVec: "Pour la machine, « avocat » est une liste de nombres. Au départ, cette liste est la même dans toutes les phrases.",
+    pVec: "Pour la machine, « avocat » est une liste de nombres. Au départ, cette liste est la même dans toutes les phrases : ce sont les barres claires, qui ne bougent pas.",
     vBase: "Au départ : le mot seul", vCtx: v => `Après avoir utilisé « ${v} »`,
     nVec: "Huit nombres choisis à la main. Un vrai modèle en utilise des centaines ou des milliers par mot.",
     hDisc: "Le mot n’a pas changé. Ses nombres, si.",
     pDisc1: "Chaque élément du texte utilise sa propre représentation et celles qui le précèdent, et en retient ce qui l’aide. On appelle ce mécanisme l’attention.",
     pDisc2: "Dans ce type de modèle, un élément du texte peut utiliser les informations qui le précèdent, mais pas celles qui le suivent.",
-    q: "Mais comment une machine peut-elle déterminer, par des calculs, quelles informations du contexte sont pertinentes ?", pq: "C’est ce que le cours vous fera découvrir.",
+    q: "Mais comment une machine peut-elle déterminer, par des calculs, quelles informations du contexte sont pertinentes ?", pq: "Personne n’écrit ces calculs à la main. Ils dépendent de réglages que la machine a trouvés elle-même, pendant son entraînement. C’est l’expérience suivante.",
     first: "Premier mot de la phrase : rien avant lui à utiliser.",
     looks: (w, s) => `« ${w} » s’appuie surtout sur « ${s} ».`,
     looksEven: w => `« ${w} » utilise ce qui précède, sans y trouver d’indice décisif.`,
@@ -119,6 +184,7 @@ window.STR.fr = {
 
   gen: {
     hook1: "Un assistant n’écrit pas une réponse d’un seul coup.", hook2: "Il choisit un élément de texte. Puis le suivant. Puis le suivant.",
+    nUse: "Dans l’expérience précédente, une machine apprenait : ses réglages bougeaient. Ici, l’entraînement est terminé. Les réglages ne bougent plus : la machine s’en sert.",
     nTok: "Ces éléments s’appellent des tokens : souvent un mot, parfois un morceau de mot ou un signe de ponctuation. Ici, pour simplifier, chaque token est un mot ou un signe.",
     hCtx: "Changez le début de la phrase", stem: "le ciel est",
     contexts: [
@@ -166,6 +232,13 @@ window.STR.fr = {
     pOpen2: "Aujourd’hui, une nouvelle question se pose : la déraisonnable efficacité des grands modèles de langage en mathématiques.",
     qOpen: "Dans quelle mesure la nature elle-même a-t-elle façonné le langage mathématique à travers lequel nous la percevons ?",
     pOpen3: "Le cours ne prétend pas y répondre. Il donne de quoi y réfléchir.",
+    hUse: "Comprendre, pour mieux utiliser",
+    use: [
+      ["Donnez le contexte utile.", "Pour vous répondre, un assistant s’appuie sur ses réglages et sur ce dont il dispose à ce moment-là : votre conversation, et parfois des fichiers, une mémoire ou des outils. Ce qu’il n’a pas sous les yeux, il ne peut pas en tenir compte."],
+      ["Vérifiez ce qui compte.", "Une réponse plausible et bien tournée n’est pas forcément exacte."],
+      ["Corriger n’est pas réentraîner.", "Quand vous corrigez un assistant, ses réglages ne changent pas : l’entraînement est terminé. Votre correction s’ajoute simplement à la conversation."]
+    ],
+    pUse: "Le cours développe ces conséquences pratiques, étape par étape.",
     back: "Revoir le film", again: "Refaire une expérience",
     hSrc: "Sources du film",
     src: [["OpenAI, 20 mai 2026 : annonce du résultat", "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"], ["Alon et al., Remarks on the disproof of the unit distance conjecture (arXiv:2605.20695)", "https://arxiv.org/abs/2605.20695"], ["Quanta Magazine, 3 août 2026 : Why the Legendary Erdős Problems Are Falling to AI", "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"]]
