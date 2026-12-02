@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ouvrons la machine !</title>
-<meta name="description" content="Comprendre comment fonctionne l’intelligence artificielle : un film et quatre expériences à manipuler. Un projet pédagogique de Jean-François Baijot.">
+<meta name="description" content="Comprendre l’intelligence artificielle pour mieux l’utiliser : deux versions du film et quatre expériences à manipuler. Un projet pédagogique de Jean-François Baijot.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3a3a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%232f7d70'/%3E%3Ccircle cx='22' cy='20' r='6' fill='%23e8a020'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=1.3.1">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -41,14 +41,18 @@
     <h2 data-t="home.hHow"></h2>
     <div class="method"><span class="m" data-t="common.manip"></span>→<span class="m" data-t="common.obs"></span>→<span class="m" data-t="common.disc"></span>→<span class="m" data-t="common.ask"></span></div>
     <p class="big" data-t="home.curious"></p>
+    <a class="btn quiet" href="presentation.pdf" download="Ouvrons_la_machine.pdf" data-t="common.pdf" style="display:inline-block;text-decoration:none"></a>
   </section>
 </div>
 
 <!-- ===================== 2. Apprendre de ses erreurs ===================== -->
 <div class="page" id="p-apprendre">
-  <div class="kicker" data-t="common.kicker"></div><h1 data-title="1"></h1>
+  <div class="kicker" data-t="common.kicker"></div><h1 data-title="3"></h1>
+  <p class="lead" data-t="learn.back"></p>
+  <div class="timeline" id="lTl" role="img"></div>
   <p class="hook" data-t="learn.hook1"></p><p class="hook last" data-t="learn.hook2"></p>
   <section class="card">
+    <span class="part" data-t="learn.partA"></span>
     <span class="step" data-t="common.manip"></span>
     <div class="seg" id="lModes" role="group"></div>
     <div id="lLearn">
@@ -84,12 +88,67 @@
     </div>
   </section>
   <section class="card"><span class="step" data-t="common.disc"></span><h2 data-t="learn.hDisc"></h2><p data-t="learn.pDisc"></p><p data-t="learn.pDisc2"></p></section>
+  <section class="card">
+    <h2 data-t="lm.hBridge"></h2><p data-t="lm.pBridge"></p>
+    <button class="btn" id="mOpen" aria-expanded="false" aria-controls="mAll" data-t="lm.bOpen"></button>
+  </section>
+  <div id="mAll" class="gone">
+    <section class="card">
+      <span class="part" data-t="lm.partB"></span>
+      <span class="step" data-t="common.manip"></span>
+      <h2 data-t="lm.hEx"></h2><p data-t="lm.pEx"></p>
+      <p class="srcline"><small data-t="lm.exLabel"></small><b data-t="lm.source"></b></p>
+      <div class="exhead"><small data-t="lm.cCtx"></small><small data-t="lm.cNext"></small></div>
+      <div class="exs" id="mEx"></div>
+      <p class="verdict" id="mExDone" aria-live="polite"></p>
+      <p class="note" data-t="lm.nEx"></p>
+    </section>
+    <section class="card">
+      <span class="step" data-t="common.manip"></span>
+      <h2 data-t="lm.hTrain"></h2><p data-t="lm.pTrain"></p>
+      <h3 data-t="lm.hCorpus"></h3>
+      <div class="seg tightseg" id="mCorp" role="group"></div>
+      <ul class="corpus" id="mCorpus"></ul>
+      <p class="verdict swap" id="mSwap" aria-live="polite"></p>
+      <p class="sentence small"><span id="mStem"></span><span class="cur"></span></p>
+      <div class="lmrows" id="mRows"></div>
+      <div class="facts"><div class="fact"><small data-t="lm.epochs"></small><b id="mEp"></b></div><div class="fact err"><small data-t="lm.loss"></small><b id="mLoss"></b></div></div>
+      <svg class="spark" id="mSpark" viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true"><polyline id="mLine" fill="none" stroke="#e8a020" stroke-width="2.5" points=""/></svg>
+      <button class="btn" id="mB1" data-t="lm.b1"></button><button class="btn quiet" id="mB10" data-t="lm.b10"></button><button class="btn quiet" id="mReset" data-t="lm.bReset"></button>
+      <p class="verdict" id="mMsg" aria-live="polite"></p>
+      <p class="note"><span data-t="lm.nReal"></span> <span class="badge real" data-t="common.real"></span></p>
+      <p class="note" data-t="lm.nEpoch"></p>
+      <p class="note" data-t="lm.nLimits"></p>
+    </section>
+    <section class="card"><span class="step" data-t="common.disc"></span><h2 data-t="lm.hDisc"></h2><p data-t="lm.pDisc"></p><p data-t="lm.pDisc2"></p></section>
+    <section class="card">
+      <span class="part" data-t="lm.partC"></span>
+      <span class="step" data-t="common.obs"></span>
+      <h2 data-t="lm.hScale"></h2>
+      <svg class="field" id="mField" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <p class="verdict" id="mScaleT" aria-live="polite"></p>
+      <button class="btn" id="mScale" data-t="lm.bScale"></button><button class="btn quiet" id="mScale0" data-t="lm.bScaleReset"></button>
+      <p class="note"><span data-t="lm.nScale"></span> <span class="badge illu" data-t="common.illu"></span></p>
+      <details class="real" id="mReal">
+        <summary data-t="lm.hReal"></summary>
+        <p data-t="lm.pReal"></p>
+        <div class="realfacts" id="mRealFacts"></div>
+        <p class="barcap" data-t="lm.barAll"></p>
+        <div class="corpusbar" id="mBar" role="img"><div class="read" id="mBarRead"><span id="mBarReadT" data-t="lm.barRead"></span></div><div class="left"></div></div>
+        <div class="barlabels" aria-hidden="true"><span id="mBarPct"></span><span data-t="lm.barLeft"></span></div>
+        <p id="mReal2"></p>
+        <p class="big realbig" data-t="lm.realBig"></p>
+        <p data-t="lm.pReal3"></p>
+        <p class="note"><span data-t="lm.realSrcLabel"></span> <span id="mRealSrc"></span></p>
+      </details>
+    </section>
+  </div>
   <section class="card"><span class="step" data-t="common.ask"></span><h2 class="ask" data-t="learn.q"></h2><p data-t="learn.pq"></p></section>
 </div>
 
 <!-- ===================== 3. Tout est calculé ===================== -->
 <div class="page" id="p-calcule">
-  <div class="kicker" data-t="common.kicker"></div><h1 data-title="2"></h1>
+  <div class="kicker" data-t="common.kicker"></div><h1 data-title="1"></h1>
   <p class="hook" data-t="calc.hook1"></p><p class="hook" data-t="calc.hook2"></p><p class="hook last" data-t="calc.hook3"></p>
   <section class="card">
     <span class="step" data-t="common.manip"></span>
@@ -128,27 +187,29 @@
 
 <!-- ===================== 4. Le contexte change tout ===================== -->
 <div class="page" id="p-contexte">
-  <div class="kicker" data-t="common.kicker"></div><h1 data-title="3"></h1>
+  <div class="kicker" data-t="common.kicker"></div><h1 data-title="2"></h1>
   <p class="hook" data-t="ctx.hook1"></p><p class="hook last" data-t="ctx.hook2"></p>
-  <section class="card">
+  <section class="card" id="ctxMain">
     <span class="step" data-t="common.manip"></span>
     <h2 data-t="ctx.hChange"></h2>
     <div class="seg" id="verbs" role="group"></div>
-    <div class="stage"><svg id="arcs" aria-hidden="true"></svg><div class="sent" id="sent"></div></div>
-    <div class="under" id="under" aria-live="polite"></div>
-    <p class="note" data-t="ctx.nTap"></p>
-    <p class="note"><span data-t="ctx.nIllu"></span> <span class="badge illu" data-t="common.illu"></span></p>
-    <p class="note" data-t="ctx.nSelf"></p>
+    <div class="stage tight"><svg id="arcs" aria-hidden="true"></svg><div class="sent" id="sent"></div></div>
+    <div class="under tight" id="under" aria-live="polite"></div>
+    <h3 class="charth" data-t="ctx.hVec"></h3>
+    <div class="vpairs" id="pairs" role="img"></div>
+    <div class="pnums" id="pnBase" aria-hidden="true"></div><div class="pnums ctx" id="pnCtx" aria-hidden="true"></div>
+    <div class="legend"><span><i class="k base"></i><span data-t="ctx.vBase"></span></span><span><i class="k ctx"></i><span id="vCtxT"></span></span></div>
+    <div class="meaning" aria-live="polite"><b id="cardT"></b><p id="cardP"></p></div>
+    <p data-t="ctx.pVec"></p>
+    <p class="note"><span data-t="ctx.nVec"></span> <span class="badge illu" data-t="common.illu"></span></p>
   </section>
   <section class="card">
-    <span class="step" data-t="common.obs"></span>
-    <h2 data-t="ctx.hVec"></h2><p data-t="ctx.pVec"></p>
-    <div class="vecs">
-      <div class="vec"><h3 data-t="ctx.vBase"></h3><div class="bars" id="bBase"></div><div class="nums" id="nBase"></div></div>
-      <div class="vec ctx"><h3 id="vCtxT"></h3><div class="bars" id="bCtx"></div><div class="nums" id="nCtx"></div></div>
-    </div>
-    <div class="meaning" aria-live="polite"><b id="cardT"></b><p id="cardP"></p></div>
-    <p class="note"><span data-t="ctx.nVec"></span> <span class="badge illu" data-t="common.illu"></span></p>
+    <span class="step" data-t="common.manip"></span>
+    <h2 data-t="ctx.hExplore"></h2><p data-t="ctx.pExplore"></p>
+    <div class="stage"><svg id="arcs2" aria-hidden="true"></svg><div class="sent" id="sent2"></div></div>
+    <div class="under" id="under2" aria-live="polite"></div>
+    <p class="note"><span data-t="ctx.nIllu"></span> <span class="badge illu" data-t="common.illu"></span></p>
+    <p class="note" data-t="ctx.nSelf"></p>
   </section>
   <section class="card"><span class="step" data-t="common.disc"></span><h2 data-t="ctx.hDisc"></h2><p data-t="ctx.pDisc1"></p><p data-t="ctx.pDisc2"></p></section>
   <section class="card"><span class="step" data-t="common.ask"></span><h2 class="ask" data-t="ctx.q"></h2><p data-t="ctx.pq"></p></section>
@@ -158,6 +219,7 @@
 <div class="page" id="p-suite">
   <div class="kicker" data-t="common.kicker"></div><h1 data-title="4"></h1>
   <p class="hook" data-t="gen.hook1"></p><p class="hook last" data-t="gen.hook2"></p>
+  <p class="note" data-t="gen.nUse"></p>
   <p class="note" data-t="gen.nTok"></p>
   <section class="card">
     <span class="step" data-t="common.manip"></span>
@@ -198,7 +260,13 @@
     <p data-t="more.noPrior"></p>
     <p class="big" data-t="more.curious"></p>
     <a class="btn" href="#accueil" data-t="more.back" style="display:inline-block;text-decoration:none"></a>
-    <a class="btn quiet" href="#apprendre" data-t="more.again" style="display:inline-block;text-decoration:none"></a>
+    <a class="btn quiet" href="#calcule" data-t="more.again" style="display:inline-block;text-decoration:none"></a>
+    <a class="btn quiet" href="presentation.pdf" download="Ouvrons_la_machine.pdf" data-t="common.pdf" style="display:inline-block;text-decoration:none"></a>
+  </section>
+  <section class="card">
+    <h2 data-t="more.hUse"></h2>
+    <ul class="use" id="use"></ul>
+    <p data-t="more.pUse"></p>
   </section>
   <section class="card">
     <span class="step" data-t="common.ask"></span>
@@ -213,7 +281,7 @@
 <div class="pager"><a id="prev" href="#"><small data-t="common.prev"></small><span id="prevT"></span></a><a id="next" class="next" href="#"><small data-t="common.next"></small><span id="nextT"></span></a></div>
 </main>
 <footer class="site"><b data-t="common.author"></b><br><span data-t="common.foot"></span></footer>
-<script src="js/strings.fr.js"></script>
-<script src="js/site.js"></script>
+<script src="js/strings.fr.js?v=1.3.1"></script>
+<script src="js/site.js?v=1.3.1"></script>
 </body>
 </html>

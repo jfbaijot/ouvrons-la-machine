@@ -1,6 +1,6 @@
 # Ouvrons la machine !
 
-Comprendre comment fonctionne l’intelligence artificielle : un film et quatre expériences à manipuler.
+Comprendre l’intelligence artificielle pour mieux l’utiliser : deux versions du film et quatre expériences à manipuler.
 
 Un projet pédagogique de Jean-François Baijot.
 
